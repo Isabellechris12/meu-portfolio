@@ -244,41 +244,38 @@
             box-shadow: 0 5px 10px var(--sombra);
         }
 
-        /* E-mail em destaque, para quem quiser copiar o endereço */
-        .email-destaque {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 2px;
-            width: 80%;
-            margin: 18px auto 0;
-            padding: 12px 15px;
-            background-color: var(--lilas-pastel);
-            border: 2px dashed var(--lilas-borda);
-            border-radius: 12px;
+        /* Aviso "E-mail copiado!" que aparece embaixo da tela */
+        .aviso {
+            position: fixed;
+            left: 50%;
+            bottom: 24px;
+            z-index: 20;
+            max-width: 90%;
+            padding: 12px 20px;
+            background-color: var(--fundo-card);
+            border: 2px solid var(--lilas-borda);
+            border-radius: 14px;
+            box-shadow: 0 8px 20px var(--sombra);
+            color: var(--texto-escuro);
+            font-size: 0.95rem;
+            font-weight: 700;
             text-align: center;
             box-sizing: border-box;
+            opacity: 0;
+            visibility: hidden;
+            transform: translate(-50%, 12px);
+            transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
         }
 
-        .email-rotulo {
-            font-size: 0.8rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--lilas-texto);
+        .aviso.visivel {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, 0);
         }
 
-        .email-endereco {
-            font-size: 1.1rem;
-            font-weight: 800;
+        .aviso strong {
             color: var(--rosa-forte);
             overflow-wrap: anywhere;
-        }
-
-        @media (max-width: 480px) {
-            .email-destaque {
-                width: 100%;
-            }
         }
 
         .grid-projetos {
@@ -423,14 +420,9 @@
                 <a href="#certificados">Veja meus certificados</a>
                 <a href="https://www.linkedin.com/in/isabelle-christine-a09202270" target="_blank" rel="noopener noreferrer">Meu LinkedIn 💼</a>
                 <a href="https://github.com/Isabellechris12" target="_blank" rel="noopener noreferrer">Meu GitHub 🐙</a>
-                <a href="mailto:christineisaas@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio">Enviar e-mail ✉️</a>
+                <a href="mailto:christineisaas@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio" id="botao-email">Enviar e-mail ✉️</a>
             </div>
 
-            <!-- Caso o e-mail não abra (sem app de e-mail configurado), dá para copiar o endereço -->
-            <p class="email-destaque">
-                <span class="email-rotulo">Meu e-mail</span>
-                <span class="email-endereco">christineisaas@gmail.com</span>
-            </p>
         </section>
 
         <!-- SEÇÃO 2: SOBRE MIM -->
@@ -562,7 +554,7 @@
 
                 <!-- CARD PROJETO 6 -->
                 <article class="card-projeto">
-                    <img src="estimaion-arena.png" alt="Prévia do jogo Estimation Arena" class="imagem-projeto" loading="lazy">
+                    <img src="estimation-arena.png" alt="Prévia do jogo Estimation Arena" class="imagem-projeto" loading="lazy">
                     <div class="conteudo-projeto">
                         <div>
                             <h3>Estimation Arena</h3>
@@ -603,6 +595,9 @@
 
     </main>
 
+    <!-- AVISO DE E-MAIL COPIADO (aparece ao clicar em "Enviar e-mail") -->
+    <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
     <script>
         (function () {
             var raiz = document.documentElement;
@@ -625,6 +620,48 @@
                 var novoTema = raiz.getAttribute('data-tema') === 'escuro' ? 'claro' : 'escuro';
                 aplicarTema(novoTema);
                 try { localStorage.setItem('tema', novoTema); } catch (e) {}
+            });
+
+            // "Enviar e-mail": só copia o endereço e mostra um aviso.
+            // (O link mailto só é usado se o JavaScript estiver desligado.)
+            var email = 'christineisaas@gmail.com';
+            var aviso = document.getElementById('aviso');
+            var tempoAviso;
+
+            function mostrarAviso(html) {
+                aviso.innerHTML = html;
+                aviso.classList.add('visivel');
+                clearTimeout(tempoAviso);
+                tempoAviso = setTimeout(function () { aviso.classList.remove('visivel'); }, 3500);
+            }
+
+            function copiarJeitoAntigo(texto) {
+                var campo = document.createElement('textarea');
+                campo.value = texto;
+                campo.setAttribute('readonly', '');
+                campo.style.position = 'fixed';
+                campo.style.opacity = '0';
+                document.body.appendChild(campo);
+                campo.select();
+                var ok = false;
+                try { ok = document.execCommand('copy'); } catch (e) {}
+                document.body.removeChild(campo);
+                return ok;
+            }
+
+            document.getElementById('botao-email').addEventListener('click', function (evento) {
+                evento.preventDefault(); // não abre o app de e-mail
+
+                var sucesso = function () { mostrarAviso('E-mail copiado! ✅<br><strong>' + email + '</strong>'); };
+                var falha = function () { mostrarAviso('Meu e-mail: <strong>' + email + '</strong>'); };
+
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(email).then(sucesso, function () {
+                        copiarJeitoAntigo(email) ? sucesso() : falha();
+                    });
+                } else {
+                    copiarJeitoAntigo(email) ? sucesso() : falha();
+                }
             });
         })();
     </script>
