@@ -36,21 +36,51 @@
             --sombra: rgba(233, 213, 255, 0.7);
         }
 
-        /* MODO ESCURO: ativado automaticamente se o aparelho estiver no modo escuro */
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --rosa-pastel: #3b1f33;
-                --rosa-borda: #6b2d55;
-                --rosa-forte: #f472b6;
-                --lilas-pastel: #2e1f45;
-                --lilas-borda: #5b3d82;
-                --lilas-texto: #c084fc;
-                --amarelo-pastel: #a38b1f;
-                --texto-escuro: #ede4f7;
-                --fundo-container: rgba(28, 20, 40, 0.92);
-                --fundo-card: #241a33;
-                --sombra: rgba(0, 0, 0, 0.45);
-            }
+        /* MODO NOTURNO: ativado pelo botão 🌙 (ou pelo modo escuro do aparelho) */
+        :root[data-tema="escuro"] {
+            --rosa-pastel: #3b1f33;
+            --rosa-borda: #6b2d55;
+            --rosa-forte: #f472b6;
+            --lilas-pastel: #2e1f45;
+            --lilas-borda: #5b3d82;
+            --lilas-texto: #c084fc;
+            --amarelo-pastel: #a38b1f;
+            --texto-escuro: #ede4f7;
+            --fundo-container: rgba(28, 20, 40, 0.92);
+            --fundo-card: #241a33;
+            --sombra: rgba(0, 0, 0, 0.45);
+        }
+
+        /* Escurece um pouco a imagem de fundo no modo noturno */
+        :root[data-tema="escuro"] body {
+            background-color: #1a1226;
+            background-blend-mode: multiply;
+        }
+
+        /* BOTÃO DE MODO NOTURNO (canto superior direito) */
+        .botao-tema {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 10;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 2px solid var(--lilas-borda);
+            background-color: var(--fundo-card);
+            box-shadow: 0 4px 10px var(--sombra);
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .botao-tema:hover {
+            transform: scale(1.1) rotate(-15deg);
+        }
+
+        .botao-tema:focus-visible {
+            outline: 3px solid var(--rosa-forte);
+            outline-offset: 2px;
         }
 
         /* Imagem de fundo cobrindo a tela inteira */
@@ -89,33 +119,6 @@
             text-align: center;
             backdrop-filter: blur(4px);
             box-sizing: border-box;
-        }
-
-        /* MENU DE NAVEGAÇÃO */
-        .menu {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 22px;
-        }
-
-        .menu a {
-            padding: 5px 12px;
-            border-radius: 999px;
-            border: 2px solid var(--lilas-borda);
-            background-color: var(--lilas-pastel);
-            color: var(--lilas-texto);
-            text-decoration: none;
-            font-size: 0.82rem;
-            font-weight: 700;
-            transition: all 0.3s ease;
-        }
-
-        .menu a:hover {
-            background-color: var(--rosa-pastel);
-            border-color: var(--rosa-borda);
-            color: var(--rosa-forte);
         }
 
         .foto-perfil {
@@ -363,15 +366,10 @@
 </head>
 <body>
 
-    <main class="container">
+    <!-- BOTÃO DE MODO NOTURNO -->
+    <button type="button" class="botao-tema" id="botao-tema" aria-label="Ativar modo noturno">🌙</button>
 
-        <!-- MENU -->
-        <nav class="menu" aria-label="Menu principal">
-            <a href="#inicio">Início</a>
-            <a href="#sobre">Sobre</a>
-            <a href="#projetos">Projetos</a>
-            <a href="#certificados">Certificados</a>
-        </nav>
+    <main class="container">
 
         <!-- SEÇÃO 1: INÍCIO -->
         <section id="inicio" class="secao">
@@ -560,6 +558,35 @@
         </section>
 
     </main>
+
+    <script>
+        // MODO NOTURNO
+        // 1. Usa a escolha salva da última visita; se não houver, segue o modo do aparelho.
+        // 2. O botão alterna entre claro e escuro e guarda a escolha.
+        (function () {
+            var raiz = document.documentElement;
+            var botao = document.getElementById('botao-tema');
+
+            function aplicarTema(tema) {
+                raiz.setAttribute('data-tema', tema);
+                var escuro = tema === 'escuro';
+                botao.textContent = escuro ? '☀️' : '🌙';
+                botao.setAttribute('aria-label', escuro ? 'Ativar modo claro' : 'Ativar modo noturno');
+            }
+
+            var temaSalvo = null;
+            try { temaSalvo = localStorage.getItem('tema'); } catch (e) {}
+
+            var aparelhoEscuro = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            aplicarTema(temaSalvo || (aparelhoEscuro ? 'escuro' : 'claro'));
+
+            botao.addEventListener('click', function () {
+                var novoTema = raiz.getAttribute('data-tema') === 'escuro' ? 'claro' : 'escuro';
+                aplicarTema(novoTema);
+                try { localStorage.setItem('tema', novoTema); } catch (e) {}
+            });
+        })();
+    </script>
 
 </body>
 </html>
