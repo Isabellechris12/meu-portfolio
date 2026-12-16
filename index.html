@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Isabelle Christine | Portfólio - Trilhas </title>
+    <title>Isabelle Christine | Portfólio - Trilhas</title>
 
     <!-- Descrição para o Google e prévia ao compartilhar o link (LinkedIn, WhatsApp) -->
     <meta name="description" content="Portfólio de Isabelle Christine, estudante de Ciência e Tecnologia na UFMA e desenvolvedora front-end no Programa Trilhas.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Isabelle Christine | Portfólio">
     <meta property="og:description" content="Desenvolvedora front-end no Programa Trilhas. Veja meus projetos e certificados.">
-    
+
     <meta property="og:url" content="https://isabellechris12.github.io/meu-portfolio/">
     <meta property="og:image" content="https://isabellechris12.github.io/meu-portfolio/foto-perfil.jpg">
 
@@ -50,12 +50,6 @@
             --sombra: rgba(0, 0, 0, 0.45);
         }
 
-        /* Escurece um pouco a imagem de fundo no modo noturno */
-        :root[data-tema="escuro"] body {
-            background-color: #1a1226;
-            background-blend-mode: multiply;
-        }
-
         /* BOTÃO DE MODO NOTURNO (canto superior direito) */
         .botao-tema {
             position: fixed;
@@ -82,14 +76,14 @@
             outline-offset: 2px;
         }
 
-        /* Imagem de fundo cobrindo a tela inteira */
+        /* FUNDO DE BOLINHAS (rosa e lilás) */
         body {
-
-            background: linear-gradient(135deg, #fce7f3 0%, #f3e8ff 50%, #fef9c3 100%);
-            background-attachment: fixed;
-            background-size: cover;
-            background-repeat: no-repeat;
-            background-position: center;
+            background-color: #fdf4ff;
+            background-image:
+                radial-gradient(#fbcfe8 4px, transparent 4px),
+                radial-gradient(#e9d5ff 4px, transparent 4px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
             background-attachment: fixed;
             color: var(--texto-escuro);
             font-family: 'Nunito', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -100,9 +94,17 @@
             margin: 0;
             padding: 20px 0;
             box-sizing: border-box;
-            
         }
-        
+
+        /* Bolinhas mais escuras no modo noturno */
+        :root[data-tema="escuro"] body {
+            background-color: #1a1226;
+            background-image:
+                radial-gradient(#4a2440 4px, transparent 4px),
+                radial-gradient(#3d2a5c 4px, transparent 4px);
+        }
+
+        /* iPhone/iPad não suportam fundo fixo direito */
         @supports (-webkit-touch-callout: none) {
             body {
                 background-attachment: scroll;
@@ -240,6 +242,43 @@
             transform: translateY(-2px);
             color: var(--rosa-forte);
             box-shadow: 0 5px 10px var(--sombra);
+        }
+
+        /* E-mail em destaque, para quem quiser copiar o endereço */
+        .email-destaque {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            width: 80%;
+            margin: 18px auto 0;
+            padding: 12px 15px;
+            background-color: var(--lilas-pastel);
+            border: 2px dashed var(--lilas-borda);
+            border-radius: 12px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .email-rotulo {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--lilas-texto);
+        }
+
+        .email-endereco {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--rosa-forte);
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 480px) {
+            .email-destaque {
+                width: 100%;
+            }
         }
 
         .grid-projetos {
@@ -384,8 +423,14 @@
                 <a href="#certificados">Veja meus certificados</a>
                 <a href="https://www.linkedin.com/in/isabelle-christine-a09202270" target="_blank" rel="noopener noreferrer">Meu LinkedIn 💼</a>
                 <a href="https://github.com/Isabellechris12" target="_blank" rel="noopener noreferrer">Meu GitHub 🐙</a>
-                <a href="mailto:christineisaas@gmail.com">Enviar e-mail ✉️</a>
+                <a href="mailto:christineisaas@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio">Enviar e-mail ✉️</a>
             </div>
+
+            <!-- Caso o e-mail não abra (sem app de e-mail configurado), dá para copiar o endereço -->
+            <p class="email-destaque">
+                <span class="email-rotulo">Meu e-mail</span>
+                <span class="email-endereco">christineisaas@gmail.com</span>
+            </p>
         </section>
 
         <!-- SEÇÃO 2: SOBRE MIM -->
@@ -517,7 +562,7 @@
 
                 <!-- CARD PROJETO 6 -->
                 <article class="card-projeto">
-                    <img src="estimation-arena.png" alt="Prévia do jogo Estimation Arena" class="imagem-projeto" loading="lazy">
+                    <img src="estimaion-arena.png" alt="Prévia do jogo Estimation Arena" class="imagem-projeto" loading="lazy">
                     <div class="conteudo-projeto">
                         <div>
                             <h3>Estimation Arena</h3>
