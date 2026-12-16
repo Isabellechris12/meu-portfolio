@@ -4,14 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meu Primeiro Portfólio - Trilhas</title>
-   <!-- Favicon usando Emoji -->
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+
+    <!-- Favicon usando Emoji -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 
     <style>
-        
         :root {
             --rosa-pastel: #fce7f3;
             --rosa-borda: #fbcfe8;
@@ -24,12 +25,12 @@
             --fundo-container: rgba(255, 255, 255, 0.92);
         }
 
-        /* Configuração da Imagem de Fundo em Padrão Repetido */
+        /* Imagem de fundo cobrindo a tela inteira */
         body {
             background-image: url('fundo3.jpg');
-            background-size: cover;          
-            background-repeat: repeat;       
-            background-position: top left;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
             background-attachment: fixed;
             color: var(--texto-escuro);
             font-family: 'Nunito', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -56,8 +57,6 @@
         }
 
         .foto-perfil {
-            image-rendering: -webkit-optimize-contrast;
-            image-rendering: crisp-edges;
             width: 100px;
             height: 100px;
             border-radius: 50%;
@@ -70,6 +69,14 @@
             font-size: 2.5rem;
         }
 
+        /* Versão menor do ícone, usada nas seções Projetos e Certificados */
+        .icone-secao {
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            font-size: 1.8rem;
+        }
+
         h1 {
             color: var(--lilas-texto);
             font-size: 1.7rem;
@@ -79,7 +86,7 @@
 
         /* Fonte exclusiva para o nome na página inicial */
         #inicio h1 {
-            font-family: 'Libre Caslon Condensed', 'Libre Caslon Text', 'Caslon', Georgia, serif;
+            font-family: 'Libre Caslon Text', Georgia, serif;
             font-size: 2.2rem;
             font-weight: 700;
             letter-spacing: 0.5px;
@@ -101,7 +108,6 @@
             text-align: left;
         }
 
-        
         .opcoes {
             display: flex;
             flex-direction: column;
@@ -110,7 +116,6 @@
             align-items: center;
         }
 
-       
         .opcoes a, .botoes-card a {
             display: block;
             width: 80%;
@@ -128,7 +133,6 @@
             box-sizing: border-box;
         }
 
-        
         .opcoes a:hover, .botoes-card a:hover {
             background: linear-gradient(135deg, var(--lilas-pastel), var(--amarelo-pastel));
             border-color: var(--lilas-borda);
@@ -137,7 +141,6 @@
             box-shadow: 0 5px 10px rgba(233, 213, 255, 0.8);
         }
 
-        
         .grid-projetos {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -197,7 +200,7 @@
             font-size: 0.85rem;
         }
 
-        
+        /* Navegação entre seções usando :target */
         .secao {
             display: none;
         }
@@ -210,7 +213,7 @@
         body:not(:has(:target)) #inicio {
             display: block;
         }
-        
+
         @keyframes fadeIn {
             from { opacity: 0; transform: scale(0.98) translateY(8px); }
             to { opacity: 1; transform: scale(1) translateY(0); }
@@ -220,14 +223,13 @@
 <body>
 
     <div class="container">
-        
+
         <!-- SEÇÃO 1: INÍCIO -->
         <div id="inicio" class="secao">
             <img src="foto-perfil.jpg" alt="Foto de perfil de Isabelle" class="foto-perfil">
-            <h1>Olá, eu sou Isabelle Christine!  </h1> 🌟
-           
+            <h1>Olá, eu sou Isabelle Christine! 🌟</h1>
             <div class="cargo">Desenvolvedora Front-end no Programa Trilhas</div>
-            
+
             <div class="opcoes">
                 <a href="#sobre">Sobre mim</a>
                 <a href="#projetos">Veja meus projetos</a>
@@ -236,12 +238,12 @@
             </div>
         </div>
 
-        
+        <!-- SEÇÃO 2: SOBRE MIM -->
         <div id="sobre" class="secao">
             <img src="foto-perfil.jpg" alt="Foto de perfil de Isabelle" class="foto-perfil">
             <h1>Sobre mim</h1>
             <div class="cargo">Conheça minha trajetória</div>
-            <p>Sou estudante do Bacharelado Interdisciplinar em Ciência e Tecnologia. Atualmente estou no 7 período e pretendo seguir para a Engenharia da Computação, também na UFMA, e atualmente participo do Programa Trilhas. Divido meu tempo entre a tecnologia, focando na construção de interfaces web, e o mundo dos negócios, gerenciando uma loja física.</p>
+            <p>Sou estudante do Bacharelado Interdisciplinar em Ciência e Tecnologia na UFMA, no 7º período, e pretendo seguir para Engenharia da Computação. Também participo do Programa Trilhas. Divido meu tempo entre a tecnologia, com foco na construção de interfaces web, e o mundo dos negócios, gerenciando uma loja física.</p>
             <p>Meu objetivo é criar soluções robustas e funcionais, aplicando conceitos rigorosos de engenharia e boas práticas de design UI/UX.</p>
             <div class="opcoes">
                 <a href="https://www.linkedin.com/in/isabelle-christine-a09202270" target="_blank" rel="noopener noreferrer">Conectar no LinkedIn</a>
@@ -249,120 +251,119 @@
             </div>
         </div>
 
-        <!-- SEÇÃO 3: PROJETOS (CARDS COM PRÉVIA DA IMAGEM E LINK DO GITHUB) -->
+        <!-- SEÇÃO 3: PROJETOS -->
         <div id="projetos" class="secao">
-            <div class="foto-perfil" style="width: 70px; height: 70px; line-height: 70px; font-size: 1.8rem;">👩‍💻</div>
+            <div class="foto-perfil icone-secao" role="img" aria-label="Desenvolvedora">👩‍💻</div>
             <h1>Meus Projetos</h1>
             <div class="cargo">Trabalhos e Códigos</div>
-            
+
             <div class="grid-projetos">
-                
+
                 <!-- CARD PROJETO 1 -->
                 <div class="card-projeto">
-                    <img src="print-projeto1.png" alt="Prévia do Projeto Cadastro de Jogadores" class="imagem-projeto">
+                    <img src="print-projeto1.png" alt="Prévia do projeto Cadastro de Jogadores" class="imagem-projeto">
                     <div class="conteudo-projeto">
                         <div>
                             <h3>Cadastro de Jogadores</h3>
-                            <p>Jogo interativo em HTML/CSS desenvolvido durante o módulo de lógica.</p>
+                            <p>Sistema de cadastro de jogadores em JavaScript, desenvolvido durante o módulo de lógica.</p>
                         </div>
                         <div class="botoes-card">
-                            <a href="https://github.com/Isabellechris12/meu-portfolio/blob/main/cadastro-jogadores.js" target="_blank" rel="noopener noreferrer">Acessar no GitHub 🚀</a>
+                            <a href="https://github.com/Isabellechris12/meu-portfolio/blob/main/cadastro-jogadores.js" target="_blank" rel="noopener noreferrer">Ver código no GitHub 🚀</a>
                         </div>
                     </div>
                 </div>
 
                 <!-- CARD PROJETO 2 -->
                 <div class="card-projeto">
-                    <img src="projeto2-printpng.png" alt="Prévia do Sistema Farmacêutico" class="imagem-projeto">
+                    <img src="projeto2-printpng.png" alt="Prévia do projeto Sistema de Usuários" class="imagem-projeto">
                     <div class="conteudo-projeto">
                         <div>
-                        <h3> Cadastro de Jogadores.</h3>
-                            <p>Modelagem de software utilizando diagramas UML e estruturação em Java.</p>
+                            <h3>Sistema de Usuários</h3>
+                            <p>Sistema de cadastro e gerenciamento de usuários em JavaScript.</p>
                         </div>
                         <div class="botoes-card">
-                            <a href="https://github.com/Isabellechris12/meu-portfolio/blob/main/sistema-usu%C3%A1rios.js" target="_blank" rel="noopener noreferrer">Acessar no GitHub 🚀</a>
+                            <a href="https://github.com/Isabellechris12/meu-portfolio/blob/main/sistema-usu%C3%A1rios.js" target="_blank" rel="noopener noreferrer">Ver código no GitHub 🚀</a>
                         </div>
                     </div>
                 </div>
 
                 <!-- CARD PROJETO 3 -->
-                 <div class="card-projeto">
-                     <img src="print3.png" alt="Prévia do Projeto para Fluxo de Plantões" class="imagem-projeto">
-                         <div class="conteudo-projeto">
-                          <div>
+                <div class="card-projeto">
+                    <img src="print3.png" alt="Prévia do projeto Fluxo de Plantões" class="imagem-projeto">
+                    <div class="conteudo-projeto">
+                        <div>
                             <h3>Fluxo de Plantões</h3>
-                            <p>Modelagem de software utilizando diagramas UML e estruturação em Java/C++.</p>
-                         </div>
-                            <div class="botoes-card">
-                            <a href="https://github.com/Isabellechris12/meu-portfolio/blob/main/fluxo-farmaceutico.c%2B%2B" target="_blank" rel="noopener noreferrer">Acessar no GitHub 🚀</a>
+                            <p>Sistema de gestão de escalas e plantões em C++, com cadastro, consulta, edição e remoção de registros.</p>
+                        </div>
+                        <div class="botoes-card">
+                            <a href="https://github.com/Isabellechris12/meu-portfolio/blob/main/fluxo-farmaceutico.c%2B%2B" target="_blank" rel="noopener noreferrer">Ver código no GitHub 🚀</a>
                         </div>
                     </div>
                 </div>
 
-            </div>
-            <!-- Card PROJETO 4-->
-            <div class="card-projeto">
-                <img src="print-portifolio.png" alt="Prévia do Desafio 2-trilhas" class="imagem-projeto">
-                     <div class="conteudo-projeto">
-                          <div>
-                            <h3> Formulário para Cadastro</h3>
-                            <p>Modelagem de Formulário usando HTML. Desafio 2-Trilhas.</p>
+                <!-- CARD PROJETO 4 -->
+                <div class="card-projeto">
+                    <img src="print-portifolio.png" alt="Prévia do Formulário para Cadastro" class="imagem-projeto">
+                    <div class="conteudo-projeto">
+                        <div>
+                            <h3>Formulário para Cadastro</h3>
+                            <p>Formulário de cadastro feito em HTML e CSS. Desafio 2 do Programa Trilhas.</p>
                         </div>
-                            <div class="botoes-card">
-                            <a href="https://isabellechris12.github.io/Desafio-trilhas/" target="_blank" rel="noopener noreferrer">Acessar no GitHub 🚀</a>
-                        </div>
-                    </div>
-                </div>
-             <!-- CARD PROJETO 5 -->
-                 <div class="card-projeto">
-                     <img src="print-vigima.png" alt="Prévia do Projeto VigiMa" class="imagem-projeto">
-                         <div class="conteudo-projeto">
-                          <div>
-                            <h3> Plataforma online de cadastro de Sintomas e Casos.</h3>
-                            <p>Modelagem de software utilizando diagramas UML e estruturação em Java/C++ e HTML.</p>
-                         </div>
-                            <div class="botoes-card">
-                            <a href="https://davidsaminez.github.io/VigiMa/" target="_blank" rel="noopener noreferrer">Acessar no GitHub 🚀</a>
-                        </div>
-                    </div>
-                </div>
-             <!-- CARD PROJETO 6 -->
-                 <div class="card-projeto">
-                     <img src="estimaion-arena.png" alt="Prévia do Estimation Arena" class="imagem-projeto">
-                         <div class="conteudo-projeto">
-                          <div>
-                            <h3> Jogo Online desenvolvido para o aprendizado de Estimativas e Conceitos de Scrum.</h3>
-                            <p>Modelagem de software utilizando diagramas UML e estruturação em Java/C++ e HTML.</p>
-                         </div>
-                            <div class="botoes-card">
-                            <a href="https://davidsaminez.github.io/estimation-arena/" target="_blank" rel="noopener noreferrer">Acessar no GitHub 🚀</a>
-                        </div>
-                    </div>
-                </div>" target="_blank" rel="noopener noreferrer">Acessar no GitHub 🚀</a>
+                        <div class="botoes-card">
+                            <a href="https://isabellechris12.github.io/Desafio-trilhas/" target="_blank" rel="noopener noreferrer">Ver projeto online 🌐</a>
                         </div>
                     </div>
                 </div>
 
-            
+                <!-- CARD PROJETO 5 -->
+                <div class="card-projeto">
+                    <img src="print-vigima.png" alt="Prévia do projeto VigiMA" class="imagem-projeto">
+                    <div class="conteudo-projeto">
+                        <div>
+                            <h3>VigiMA</h3>
+                            <p>Plataforma online para registro de sintomas e casos, com mapa dinâmico de surtos no Maranhão.</p>
+                        </div>
+                        <div class="botoes-card">
+                            <a href="https://davidsaminez.github.io/VigiMa/" target="_blank" rel="noopener noreferrer">Ver projeto online 🌐</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD PROJETO 6 -->
+                <div class="card-projeto">
+                    <img src="estimation-arena.png" alt="Prévia do jogo Estimation Arena" class="imagem-projeto">
+                    <div class="conteudo-projeto">
+                        <div>
+                            <h3>Estimation Arena</h3>
+                            <p>Jogo online para aprender estimativas e conceitos de Scrum de forma interativa.</p>
+                        </div>
+                        <div class="botoes-card">
+                            <a href="https://davidsaminez.github.io/estimation-arena/" target="_blank" rel="noopener noreferrer">Ver projeto online 🌐</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div> <!-- fim do .grid-projetos -->
+
             <div class="opcoes">
                 <a href="#inicio">Voltar ao Início</a>
             </div>
-        </div>
+        </div> <!-- fim do #projetos -->
 
-        <!-- SEÇÃO 4: CERTIFICADOS (PASTA NO GOOGLE DRIVE) -->
+        <!-- SEÇÃO 4: CERTIFICADOS -->
         <div id="certificados" class="secao">
-            <div class="foto-perfil" style="width: 70px; height: 70px; line-height: 70px; font-size: 1.8rem;">👩‍💻</div>
+            <div class="foto-perfil icone-secao" role="img" aria-label="Desenvolvedora">👩‍💻</div>
             <h1>Meus Certificados</h1>
             <div class="cargo">Conquistas e Formações</div>
             <p style="text-align: center;">Todos os meus certificados de conclusão e participação estão organizados em uma pasta na nuvem.</p>
-            
+
             <div class="opcoes">
                 <a href="https://drive.google.com/drive/folders/1ojn6j-VruwRnURHCt9ttXa0stQKyZGST" target="_blank" rel="noopener noreferrer">Acessar pasta no Google Drive 🎓</a>
                 <a href="#inicio">Voltar ao Início</a>
             </div>
         </div>
 
-    </div>
+    </div> <!-- fim do .container -->
 
 </body>
 </html>
