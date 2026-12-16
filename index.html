@@ -3,7 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Primeiro Portfólio - Trilhas</title>
+    <title>Isabelle Christine | Portfólio - Trilhas</title>
+
+    <!-- Descrição para o Google e prévia ao compartilhar o link (LinkedIn, WhatsApp) -->
+    <meta name="description" content="Portfólio de Isabelle Christine, estudante de Ciência e Tecnologia na UFMA e desenvolvedora front-end no Programa Trilhas.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Isabelle Christine | Portfólio">
+    <meta property="og:description" content="Desenvolvedora front-end no Programa Trilhas. Veja meus projetos e certificados.">
+    <!-- Confira se este é o endereço do seu site publicado no GitHub Pages -->
+    <meta property="og:url" content="https://isabellechris12.github.io/meu-portfolio/">
+    <meta property="og:image" content="https://isabellechris12.github.io/meu-portfolio/foto-perfil.jpg">
 
     <!-- Favicon usando Emoji -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
@@ -19,10 +28,29 @@
             --rosa-forte: #db2777;
             --lilas-pastel: #f3e8ff;
             --lilas-borda: #e9d5ff;
-            --lilas-texto: #a855f7;
+            --lilas-texto: #9333ea; /* um pouco mais escuro, para melhor leitura */
             --amarelo-pastel: #fef08a;
             --texto-escuro: #5d4e6d;
             --fundo-container: rgba(255, 255, 255, 0.92);
+            --fundo-card: #ffffff;
+            --sombra: rgba(233, 213, 255, 0.7);
+        }
+
+        /* MODO ESCURO: ativado automaticamente se o aparelho estiver no modo escuro */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --rosa-pastel: #3b1f33;
+                --rosa-borda: #6b2d55;
+                --rosa-forte: #f472b6;
+                --lilas-pastel: #2e1f45;
+                --lilas-borda: #5b3d82;
+                --lilas-texto: #c084fc;
+                --amarelo-pastel: #a38b1f;
+                --texto-escuro: #ede4f7;
+                --fundo-container: rgba(28, 20, 40, 0.92);
+                --fundo-card: #241a33;
+                --sombra: rgba(0, 0, 0, 0.45);
+            }
         }
 
         /* Imagem de fundo cobrindo a tela inteira */
@@ -43,6 +71,13 @@
             box-sizing: border-box;
         }
 
+        /* iPhone/iPad: o fundo "fixed" não funciona bem no Safari */
+        @supports (-webkit-touch-callout: none) {
+            body {
+                background-attachment: scroll;
+            }
+        }
+
         .container {
             background-color: var(--fundo-container);
             border: 3px solid var(--lilas-borda);
@@ -50,10 +85,37 @@
             padding: 30px;
             max-width: 650px;
             width: 90%;
-            box-shadow: 0 15px 35px rgba(233, 213, 255, 0.7);
+            box-shadow: 0 15px 35px var(--sombra);
             text-align: center;
             backdrop-filter: blur(4px);
             box-sizing: border-box;
+        }
+
+        /* MENU DE NAVEGAÇÃO */
+        .menu {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .menu a {
+            padding: 5px 12px;
+            border-radius: 999px;
+            border: 2px solid var(--lilas-borda);
+            background-color: var(--lilas-pastel);
+            color: var(--lilas-texto);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .menu a:hover {
+            background-color: var(--rosa-pastel);
+            border-color: var(--rosa-borda);
+            color: var(--rosa-forte);
         }
 
         .foto-perfil {
@@ -84,6 +146,13 @@
             margin-bottom: 5px;
         }
 
+        h2 {
+            color: var(--lilas-texto);
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin: 25px 0 12px;
+        }
+
         /* Fonte exclusiva para o nome na página inicial */
         #inicio h1 {
             font-family: 'Libre Caslon Text', Georgia, serif;
@@ -108,6 +177,34 @@
             text-align: left;
         }
 
+        /* ETIQUETAS (habilidades e tecnologias dos projetos) */
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .tags-centro {
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            padding: 3px 10px;
+            border-radius: 999px;
+            background-color: var(--lilas-pastel);
+            border: 1px solid var(--lilas-borda);
+            color: var(--lilas-texto);
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .tags-centro .tag {
+            font-size: 0.85rem;
+            padding: 5px 12px;
+        }
+
         .opcoes {
             display: flex;
             flex-direction: column;
@@ -120,7 +217,7 @@
             display: block;
             width: 80%;
             padding: 10px 15px;
-            background: linear-gradient(135deg, #ffffff, var(--rosa-pastel));
+            background: linear-gradient(135deg, var(--fundo-card), var(--rosa-pastel));
             color: var(--texto-escuro);
             text-decoration: none;
             border: 2px solid var(--rosa-borda);
@@ -128,7 +225,7 @@
             font-size: 0.95rem;
             font-weight: 700;
             transition: all 0.3s ease;
-            box-shadow: 0 3px 6px rgba(251, 207, 232, 0.6);
+            box-shadow: 0 3px 6px var(--sombra);
             text-align: center;
             box-sizing: border-box;
         }
@@ -138,7 +235,7 @@
             border-color: var(--lilas-borda);
             transform: translateY(-2px);
             color: var(--rosa-forte);
-            box-shadow: 0 5px 10px rgba(233, 213, 255, 0.8);
+            box-shadow: 0 5px 10px var(--sombra);
         }
 
         .grid-projetos {
@@ -150,11 +247,11 @@
         }
 
         .card-projeto {
-            background-color: #ffffff;
+            background-color: var(--fundo-card);
             border: 2px solid var(--lilas-borda);
             border-radius: 14px;
             overflow: hidden;
-            box-shadow: 0 4px 10px rgba(233, 213, 255, 0.6);
+            box-shadow: 0 4px 10px var(--sombra);
             display: flex;
             flex-direction: column;
             transition: transform 0.3s ease;
@@ -188,10 +285,16 @@
         }
 
         .conteudo-projeto p {
-            margin: 0 0 12px 0;
+            margin: 0 0 10px 0;
             font-size: 0.88rem;
             color: var(--texto-escuro);
             line-height: 1.4;
+        }
+
+        .botoes-card {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
         }
 
         .botoes-card a {
@@ -218,14 +321,60 @@
             from { opacity: 0; transform: scale(0.98) translateY(8px); }
             to { opacity: 1; transform: scale(1) translateY(0); }
         }
+
+        /* CELULAR: telas pequenas */
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 16px;
+                width: 94%;
+            }
+
+            #inicio h1 {
+                font-size: 1.7rem;
+            }
+
+            h1 {
+                font-size: 1.45rem;
+            }
+
+            .opcoes a {
+                width: 100%;
+            }
+
+            p {
+                font-size: 0.97rem;
+            }
+        }
+
+        /* Desliga as animações para quem prefere menos movimento */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+
+            .card-projeto:hover,
+            .opcoes a:hover,
+            .botoes-card a:hover {
+                transform: none;
+            }
+        }
     </style>
 </head>
 <body>
 
-    <div class="container">
+    <main class="container">
+
+        <!-- MENU -->
+        <nav class="menu" aria-label="Menu principal">
+            <a href="#inicio">Início</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#projetos">Projetos</a>
+            <a href="#certificados">Certificados</a>
+        </nav>
 
         <!-- SEÇÃO 1: INÍCIO -->
-        <div id="inicio" class="secao">
+        <section id="inicio" class="secao">
             <img src="foto-perfil.jpg" alt="Foto de perfil de Isabelle" class="foto-perfil">
             <h1>Olá, eu sou Isabelle Christine! 🌟</h1>
             <div class="cargo">Desenvolvedora Front-end no Programa Trilhas</div>
@@ -235,24 +384,42 @@
                 <a href="#projetos">Veja meus projetos</a>
                 <a href="#certificados">Veja meus certificados</a>
                 <a href="https://www.linkedin.com/in/isabelle-christine-a09202270" target="_blank" rel="noopener noreferrer">Meu LinkedIn 💼</a>
+                <a href="https://github.com/Isabellechris12" target="_blank" rel="noopener noreferrer">Meu GitHub 🐙</a>
+                <!-- Para adicionar seu e-mail, tire este link do comentário e troque o endereço:
+                <a href="mailto:seuemail@exemplo.com">Enviar e-mail ✉️</a>
+                -->
             </div>
-        </div>
+        </section>
 
         <!-- SEÇÃO 2: SOBRE MIM -->
-        <div id="sobre" class="secao">
+        <section id="sobre" class="secao">
             <img src="foto-perfil.jpg" alt="Foto de perfil de Isabelle" class="foto-perfil">
             <h1>Sobre mim</h1>
             <div class="cargo">Conheça minha trajetória</div>
             <p>Sou estudante do Bacharelado Interdisciplinar em Ciência e Tecnologia na UFMA, no 7º período, e pretendo seguir para Engenharia da Computação. Também participo do Programa Trilhas. Divido meu tempo entre a tecnologia, com foco na construção de interfaces web, e o mundo dos negócios, gerenciando uma loja física.</p>
             <p>Meu objetivo é criar soluções robustas e funcionais, aplicando conceitos rigorosos de engenharia e boas práticas de design UI/UX.</p>
+
+            <h2>Habilidades</h2>
+            <ul class="tags tags-centro" style="list-style: none; padding: 0;">
+                <li class="tag">HTML</li>
+                <li class="tag">CSS</li>
+                <li class="tag">JavaScript</li>
+                <li class="tag">C/C++</li>
+                <li class="tag">Java</li>
+                <li class="tag">Git e GitHub</li>
+                <li class="tag">UML</li>
+                <li class="tag">Scrum</li>
+                <li class="tag">UI/UX</li>
+            </ul>
+
             <div class="opcoes">
                 <a href="https://www.linkedin.com/in/isabelle-christine-a09202270" target="_blank" rel="noopener noreferrer">Conectar no LinkedIn</a>
                 <a href="#inicio">Voltar ao Início</a>
             </div>
-        </div>
+        </section>
 
         <!-- SEÇÃO 3: PROJETOS -->
-        <div id="projetos" class="secao">
+        <section id="projetos" class="secao">
             <div class="foto-perfil icone-secao" role="img" aria-label="Desenvolvedora">👩‍💻</div>
             <h1>Meus Projetos</h1>
             <div class="cargo">Trabalhos e Códigos</div>
@@ -260,98 +427,127 @@
             <div class="grid-projetos">
 
                 <!-- CARD PROJETO 1 -->
-                <div class="card-projeto">
-                    <img src="print-projeto1.png" alt="Prévia do projeto Cadastro de Jogadores" class="imagem-projeto">
+                <article class="card-projeto">
+                    <img src="print-projeto1.png" alt="Prévia do projeto Cadastro de Jogadores" class="imagem-projeto" loading="lazy">
                     <div class="conteudo-projeto">
                         <div>
                             <h3>Cadastro de Jogadores</h3>
                             <p>Sistema de cadastro de jogadores em JavaScript, desenvolvido durante o módulo de lógica.</p>
+                            <div class="tags">
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">Lógica</span>
+                            </div>
                         </div>
                         <div class="botoes-card">
                             <a href="https://github.com/Isabellechris12/meu-portfolio/blob/main/cadastro-jogadores.js" target="_blank" rel="noopener noreferrer">Ver código no GitHub 🚀</a>
                         </div>
                     </div>
-                </div>
+                </article>
 
                 <!-- CARD PROJETO 2 -->
-                <div class="card-projeto">
-                    <img src="projeto2-printpng.png" alt="Prévia do projeto Sistema de Usuários" class="imagem-projeto">
+                <article class="card-projeto">
+                    <img src="projeto2-printpng.png" alt="Prévia do projeto Sistema de Usuários" class="imagem-projeto" loading="lazy">
                     <div class="conteudo-projeto">
                         <div>
                             <h3>Sistema de Usuários</h3>
                             <p>Sistema de cadastro e gerenciamento de usuários em JavaScript.</p>
+                            <div class="tags">
+                                <span class="tag">JavaScript</span>
+                            </div>
                         </div>
                         <div class="botoes-card">
                             <a href="https://github.com/Isabellechris12/meu-portfolio/blob/main/sistema-usu%C3%A1rios.js" target="_blank" rel="noopener noreferrer">Ver código no GitHub 🚀</a>
                         </div>
                     </div>
-                </div>
+                </article>
 
                 <!-- CARD PROJETO 3 -->
-                <div class="card-projeto">
-                    <img src="print3.png" alt="Prévia do projeto Fluxo de Plantões" class="imagem-projeto">
+                <article class="card-projeto">
+                    <img src="print3.png" alt="Prévia do projeto Fluxo de Plantões" class="imagem-projeto" loading="lazy">
                     <div class="conteudo-projeto">
                         <div>
                             <h3>Fluxo de Plantões</h3>
                             <p>Sistema de gestão de escalas e plantões em C++, com cadastro, consulta, edição e remoção de registros.</p>
+                            <div class="tags">
+                                <span class="tag">C++</span>
+                                <span class="tag">CRUD</span>
+                            </div>
                         </div>
                         <div class="botoes-card">
                             <a href="https://github.com/Isabellechris12/meu-portfolio/blob/main/fluxo-farmaceutico.c%2B%2B" target="_blank" rel="noopener noreferrer">Ver código no GitHub 🚀</a>
                         </div>
                     </div>
-                </div>
+                </article>
 
                 <!-- CARD PROJETO 4 -->
-                <div class="card-projeto">
-                    <img src="print-portifolio.png" alt="Prévia do Formulário para Cadastro" class="imagem-projeto">
+                <article class="card-projeto">
+                    <img src="print-portifolio.png" alt="Prévia do Formulário para Cadastro" class="imagem-projeto" loading="lazy">
                     <div class="conteudo-projeto">
                         <div>
                             <h3>Formulário para Cadastro</h3>
                             <p>Formulário de cadastro feito em HTML e CSS. Desafio 2 do Programa Trilhas.</p>
+                            <div class="tags">
+                                <span class="tag">HTML</span>
+                                <span class="tag">CSS</span>
+                            </div>
                         </div>
                         <div class="botoes-card">
                             <a href="https://isabellechris12.github.io/Desafio-trilhas/" target="_blank" rel="noopener noreferrer">Ver projeto online 🌐</a>
+                            <a href="https://github.com/Isabellechris12/Desafio-trilhas" target="_blank" rel="noopener noreferrer">Ver código no GitHub 🚀</a>
                         </div>
                     </div>
-                </div>
+                </article>
 
                 <!-- CARD PROJETO 5 -->
-                <div class="card-projeto">
-                    <img src="print-vigima.png" alt="Prévia do projeto VigiMA" class="imagem-projeto">
+                <article class="card-projeto">
+                    <img src="print-vigima.png" alt="Prévia do projeto VigiMA" class="imagem-projeto" loading="lazy">
                     <div class="conteudo-projeto">
                         <div>
                             <h3>VigiMA</h3>
-                            <p>Plataforma online para registro de sintomas e casos, com mapa dinâmico de surtos no Maranhão.</p>
+                            <p>Plataforma online para registro de sintomas e casos, com mapa dinâmico de surtos no Maranhão. Projeto em grupo.</p>
+                            <div class="tags">
+                                <span class="tag">HTML</span>
+                                <span class="tag">CSS</span>
+                                <span class="tag">JavaScript</span>
+                            </div>
                         </div>
                         <div class="botoes-card">
                             <a href="https://davidsaminez.github.io/VigiMa/" target="_blank" rel="noopener noreferrer">Ver projeto online 🌐</a>
+                            <a href="https://github.com/davidsaminez/VigiMa" target="_blank" rel="noopener noreferrer">Ver código no GitHub 🚀</a>
                         </div>
                     </div>
-                </div>
+                </article>
 
                 <!-- CARD PROJETO 6 -->
-                <div class="card-projeto">
-                    <img src="estimaion-arena.png" alt="Prévia do jogo Estimation Arena" class="imagem-projeto">
+                <article class="card-projeto">
+                    <img src="estimation-arena.png" alt="Prévia do jogo Estimation Arena" class="imagem-projeto" loading="lazy">
                     <div class="conteudo-projeto">
                         <div>
                             <h3>Estimation Arena</h3>
-                            <p>Jogo online para aprender estimativas e conceitos de Scrum de forma interativa.</p>
+                            <p>Jogo online para aprender estimativas e conceitos de Scrum de forma interativa. Projeto em grupo.</p>
+                            <div class="tags">
+                                <span class="tag">HTML</span>
+                                <span class="tag">CSS</span>
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">Scrum</span>
+                            </div>
                         </div>
                         <div class="botoes-card">
                             <a href="https://davidsaminez.github.io/estimation-arena/" target="_blank" rel="noopener noreferrer">Ver projeto online 🌐</a>
+                            <a href="https://github.com/davidsaminez/estimation-arena" target="_blank" rel="noopener noreferrer">Ver código no GitHub 🚀</a>
                         </div>
                     </div>
-                </div>
+                </article>
 
             </div> <!-- fim do .grid-projetos -->
 
             <div class="opcoes">
                 <a href="#inicio">Voltar ao Início</a>
             </div>
-        </div> <!-- fim do #projetos -->
+        </section>
 
         <!-- SEÇÃO 4: CERTIFICADOS -->
-        <div id="certificados" class="secao">
+        <section id="certificados" class="secao">
             <div class="foto-perfil icone-secao" role="img" aria-label="Desenvolvedora">👩‍💻</div>
             <h1>Meus Certificados</h1>
             <div class="cargo">Conquistas e Formações</div>
@@ -361,9 +557,9 @@
                 <a href="https://drive.google.com/drive/folders/1ojn6j-VruwRnURHCt9ttXa0stQKyZGST" target="_blank" rel="noopener noreferrer">Acessar pasta no Google Drive 🎓</a>
                 <a href="#inicio">Voltar ao Início</a>
             </div>
-        </div>
+        </section>
 
-    </div> <!-- fim do .container -->
+    </main>
 
 </body>
 </html>
