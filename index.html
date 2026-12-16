@@ -84,7 +84,9 @@
 
         /* Imagem de fundo cobrindo a tela inteira */
         body {
-            background-image: url('fundo.jfif');
+
+            background: linear-gradient(135deg, #fce7f3 0%, #f3e8ff 50%, #fef9c3 100%);
+            background-attachment: fixed;
             background-size: cover;
             background-repeat: no-repeat;
             background-position: center;
@@ -98,6 +100,7 @@
             margin: 0;
             padding: 20px 0;
             box-sizing: border-box;
+            
         }
         
         @supports (-webkit-touch-callout: none) {
